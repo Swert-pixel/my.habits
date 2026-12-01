@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Этот тег критически важен для правильного отображения на iPhone -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Habit & Finance Tracker</title>
   <style>
@@ -43,7 +42,7 @@
       padding: 12px 20px;
       border-bottom: 1px solid #e0e0e0;
       background: #fafafa;
-      flex-wrap: wrap; /* Allows wrapping on small screens */
+      flex-wrap: wrap;
       gap: 10px;
     }
 
@@ -240,7 +239,7 @@
     /* Table Area */
     .table-container { 
       overflow-x: auto; 
-      -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+      -webkit-overflow-scrolling: touch;
     }
     
     table { 
@@ -248,13 +247,13 @@
       border-collapse: collapse; 
       table-layout: fixed; 
       font-size: 0.85rem;
-      min-width: 800px; /* Prevents squishing on mobile */
+      min-width: 800px; 
     }
     
     th, td { border: 1px solid #e0e0e0; text-align: center; vertical-align: middle; }
     th { padding: 8px 2px; background: #fafafa; color: #666; font-size: 0.75rem; }
     
-    th.habit-col { text-align: left; padding-left: 10px; width: 18%; border-right: 2px solid #ccc; color: #333; }
+    th.habit-col { text-align: left; padding-left: 10px; width: 25%; border-right: 2px solid #ccc; color: #333; } /* Increased width slightly for delete button */
     th.progress-col { width: 12%; border-left: 2px solid #ccc; text-align: left; padding-left: 10px; }
     th.day-col { padding: 4px 2px; }
     .day-num { display: block; font-size: 0.8rem; color: #111; }
@@ -264,6 +263,30 @@
     td.habit-name {
       text-align: left; padding: 5px 10px; font-size: 0.85rem; border-right: 2px solid #ccc;
       background: #fff; position: relative; word-wrap: break-word; line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .delete-btn {
+      background: #ffebee;
+      color: #e53935;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+    .delete-btn:hover {
+      background: #ffcdd2;
     }
     
     td.check-cell { cursor: pointer; background: #fff; transition: 0.1s; position: relative;}
@@ -280,19 +303,7 @@
     .progress-bg { width: 100%; height: 8px; background: #f0f0f0; border-radius: 4px; margin-top: 4px; overflow: hidden; }
     .progress-fill { height: 100%; background-color: #2e7d32; }
 
-    .bottom-section { border-top: 1px solid #e0e0e0; background: #fafafa; }
-    .bottom-grid { display: flex; width: 100%; height: 100px; padding: 10px 0; }
-    .spacer-habit { width: 18%; min-width: 120px; }
-    .activity-chart-container { flex-grow: 1; display: flex; align-items: flex-end; position: relative; }
-    .spacer-progress { width: 12%; min-width: 80px; }
-    .activity-chart { display: flex; align-items: flex-end; height: 100%; width: 100%; position: relative; }
-    .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
-    
-    .bar-container { width: 60%; position: relative; display: flex; justify-content: center; align-items: flex-start; transition: height 0.3s; z-index: 2; border-radius: 2px 2px 0 0;}
-    .bar-container.has-data { background: #66bb6a; }
-    .bar-text { font-size: 0.75rem; font-weight: bold; color: #fff; margin-top: 2px; z-index: 3; }
-    .chart-baseline { position: absolute; bottom: 20px; left: 0; width: 100%; height: 1px; background: #e0e0e0; z-index: 1; }
-    .bar-label { font-size: 0.7rem; font-weight: bold; color: #999; position: absolute; bottom: 0; }
+    /* Bottom section removed */
 
     /* ================= FINANCE VIEW ================= */
     .finance-view {
@@ -432,12 +443,19 @@
       }
 
       .info-box, .line-chart-box, .success-box {
-        flex: 1 1 100%; /* Force full width on mobile */
+        flex: 1 1 100%;
         padding: 10px;
       }
 
       .success-percent {
         font-size: 2.5rem;
+      }
+
+      /* Make delete button larger and easier to tap */
+      .delete-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 1.3rem;
       }
 
       .finance-view {
@@ -553,17 +571,7 @@
       </table>
     </div>
 
-    <div class="bottom-section">
-      <div class="bottom-grid">
-        <div class="spacer-habit"></div>
-        <div class="activity-chart-container">
-          <div class="activity-chart" id="activityChart">
-            <div class="chart-baseline"></div>
-          </div>
-        </div>
-        <div class="spacer-progress"></div>
-      </div>
-    </div>
+    <!-- Bottom Section (Activity Bars) Removed -->
   </div>
 
   <!-- ================= VIEW 2: FINANCE ================= -->
@@ -605,7 +613,6 @@
         <p class="setup-desc">Изменяйте вложения — проценты обновляются автоматически</p>
         
         <div class="controls-grid">
-          <!-- Plus Box -->
           <div class="control-box plus">
             <div style="color: #3182ce; font-weight: 700; font-size: 1.1rem; margin-bottom: 5px;">+ Внести</div>
             <div class="control-row-main">
@@ -621,7 +628,6 @@
             </div>
           </div>
 
-          <!-- Minus Box -->
           <div class="control-box minus">
             <div style="color: #e53e3e; font-weight: 700; font-size: 1.1rem; margin-bottom: 5px;">– Вывести</div>
             <div class="control-row-main">
@@ -667,7 +673,7 @@
 
 <script>
   // ================= STATE & STORAGE =================
-  const STORAGE_KEY = 'habit_tracker_finance_v5';
+  const STORAGE_KEY = 'habit_tracker_finance_v6';
   
   let state = {
     habits: [
@@ -772,7 +778,11 @@
       
       const tdName = document.createElement('td');
       tdName.className = 'habit-name';
-      tdName.innerHTML = `${habit.name} <button class="delete-btn" data-id="${habit.id}" title="Delete" style="position:absolute; right:5px; background:transparent; border:none; color:#bbb; cursor:pointer; display:none;">×</button>`;
+      // Delete button is now always visible
+      tdName.innerHTML = `
+        <span style="flex-grow:1; word-wrap: break-word;">${habit.name}</span>
+        <button class="delete-btn" data-id="${habit.id}" title="Удалить">×</button>
+      `;
       trBody.appendChild(tdName);
 
       if (!state.records[habit.id]) state.records[habit.id] = {};
@@ -861,37 +871,6 @@
       svgHtml += `<path class="chart-line" d="${d}" />`;
     }
     svg.innerHTML = svgHtml;
-
-    // Bottom Chart
-    const chartContainer = document.getElementById('activityChart');
-    chartContainer.innerHTML = '<div class="chart-baseline"></div>';
-    const maxDaily = Math.max(...dailyCounts, 1);
-    dailyCounts.forEach((count, index) => {
-      const heightPercent = (count / maxDaily) * 100;
-      const col = document.createElement('div');
-      col.className = 'chart-col';
-      const barContainer = document.createElement('div');
-      barContainer.className = 'bar-container';
-      
-      if (count > 0) {
-        barContainer.classList.add('has-data');
-        barContainer.style.height = `${Math.max(heightPercent, 15)}%`; 
-        const text = document.createElement('div');
-        text.className = 'bar-text';
-        text.textContent = count;
-        barContainer.appendChild(text);
-      } else {
-        barContainer.style.height = '0%';
-      }
-      
-      const label = document.createElement('div');
-      label.className = 'bar-label';
-      label.textContent = index + 1;
-      
-      col.appendChild(barContainer);
-      col.appendChild(label);
-      chartContainer.appendChild(col);
-    });
   }
 
   // ================= FINANCE LOGIC =================
@@ -1082,7 +1061,7 @@
   document.getElementById('tableBody').addEventListener('click', (e) => {
     if (e.target.classList.contains('delete-btn')) {
       const id = e.target.dataset.id;
-      if (confirm('Delete this habit?')) {
+      if (confirm('Вы уверены, что хотите удалить эту привычку?')) {
         state.habits = state.habits.filter(h => h.id !== id);
         delete state.records[id];
         saveData();
